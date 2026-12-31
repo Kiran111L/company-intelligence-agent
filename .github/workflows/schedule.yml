@@ -1,0 +1,12 @@
+name: Scheduled pipeline
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger deployed pipeline (no human click)
+        run: |
+          curl -fsS -X POST "${{ secrets.APP_URL }}/trigger" \
+            -H "X-Trigger-Token: ${{ secrets.TRIGGER_TOKEN }}"
